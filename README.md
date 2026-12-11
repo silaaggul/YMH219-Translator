@@ -22,7 +22,7 @@ bloklamadan çalışmak ve servisten dönen **JSON** cevabını `System.Text.Jso
 - `System.Net.Http.HttpClient` (asenkron istek), `System.Text.Json` (JSON çözümleme / geçmiş dosyası)
 - Windows SAPI (`SAPI.SpVoice`) — sesli okuma
 - GitHub Actions (`windows-latest`) — otomatik derleme ve ekran görüntüsü üretimi
-- **NuGet paketi kullanılmaz** (hepsi .NET'in kendi kütüphaneleri); bu yüzden restore sırasında paket uyarısı/hatası oluşmaz
+- **NuGet paketi kullanılmaz** (hepsi .NET'in kendi kütüphaneleri); bu yüzden restore sırasında paket uyarısı/hatası oluşmaz.
 
 ## Kurulum ve çalıştırma adımları
 
