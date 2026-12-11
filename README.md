@@ -11,7 +11,7 @@
 
 Kullanıcının girdiği metni bir **çeviri web servisine (API)** gönderip başka bir dile çeviren bir Windows Forms
 uygulamasıdır. Odak noktaları: `HttpClient` ile dış servise istek atmak, **async/await** ile arayüzü
-bloklamadan çalışmak ve servisten dönen **JSON** cevabını `System.Text.Json` ile çözümlemek
+bloklamadan çalışmak ve servisten dönen **JSON** cevabını `System.Text.Json` ile çözümlemek.
 
 **API tercihi:** [MyMemory Translation API](https://mymemory.translated.net/doc/spec.php) — **ücretsiz ve anahtarsızdır**
 (`https://api.mymemory.translated.net/get?q=...&langpair=en|tr`). Bu nedenle kaynak kodda veya repoda hiçbir API anahtarı yoktur
