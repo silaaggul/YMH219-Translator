@@ -14,7 +14,7 @@ uygulamasıdır. Odak noktaları: `HttpClient` ile dış servise istek atmak, **
 bloklamadan çalışmak ve servisten dönen **JSON** cevabını `System.Text.Json` ile çözümlemek.
 
 **API tercihi:** [MyMemory Translation API](https://mymemory.translated.net/doc/spec.php) — **ücretsiz ve anahtarsızdır**
-(`https://api.mymemory.translated.net/get?q=...&langpair=en|tr`). Bu nedenle kaynak kodda veya repoda hiçbir API anahtarı yoktur
+(`https://api.mymemory.translated.net/get?q=...&langpair=en|tr`). Bu nedenle kaynak kodda veya repoda hiçbir API anahtarı yoktur.
 
 ## Kullanılan teknolojiler
 
