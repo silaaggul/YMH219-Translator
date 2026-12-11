@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>YMH219Translator</RootNamespace>
+    <AssemblyName>YMH219Translator</AssemblyName>
+    <Version>1.0.0</Version>
+    <!-- Dış NuGet paketi kullanılmıyor: restore sırasında NU1605 vb. paket uyarısı oluşmaz. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Yerel (git'e girmeyen) ayar dosyası varsa çıktı klasörüne kopyalanır. -->
+    <None Update="ayarlar.local.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('ayarlar.local.json')" />
+  </ItemGroup>
+
+</Project>
