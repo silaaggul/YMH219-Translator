@@ -1,0 +1,73 @@
+name: build-and-screenshots
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Başarılı çeviri ekran görüntüsünü gerçek MyMemory API'siyle al (varsayılan: simüle edilmiş cevap)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: .NET 10 kur
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: dotnet restore
+        run: dotnet restore YMH219Translator/YMH219Translator.csproj
+
+      - name: dotnet build
+        run: dotnet build YMH219Translator/YMH219Translator.csproj -c Release --no-restore
+
+      - name: Ekran görüntülerini üret (--screenshots)
+        shell: pwsh
+        env:
+          LIVE: ${{ inputs.live }}
+        run: |
+          $uygulamaArgs = @('--screenshots', 'screenshots')
+          if ($env:LIVE -eq 'true') { $uygulamaArgs += '--live' }
+
+          dotnet run --project YMH219Translator/YMH219Translator.csproj -c Release --no-build -- @uygulamaArgs
+          if ($LASTEXITCODE -ne 0) {
+            if (Test-Path screenshots/hata.txt) { Get-Content screenshots/hata.txt }
+            throw "Uygulama hata koduyla çıktı: $LASTEXITCODE"
+          }
+
+      - name: Ekran görüntülerini doğrula
+        shell: pwsh
+        run: |
+          foreach ($dosya in 'screenshots/01-basarili-ceviri.png', 'screenshots/02-cevrimdisi-hata.png') {
+            if (-not (Test-Path $dosya)) { throw "Eksik ekran görüntüsü: $dosya" }
+            $boyut = (Get-Item $dosya).Length
+            if ($boyut -lt 5000) { throw "$dosya beklenenden küçük ($boyut bayt)" }
+            Write-Host "$dosya  ($boyut bayt)"
+          }
+
+      - name: Ekran görüntülerini artifact olarak yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: error
+          retention-days: 30
